@@ -42,26 +42,37 @@
                         <td>{{ $student->last_name }}</td>
                         <td>{{ $student->course }}</td>
                         <td class="text-center">
-                            <!-- Edit Icon Button -->
-                            <button type="button"
-                                    class="btn btn-sm btn-outline-primary me-1"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#editStudentModal{{ $student->id }}"
-                                    title="Edit">
-                                <i class="bi bi-pencil-square"></i>
-                            </button>
-
-                            <!-- Delete Icon Button -->
-                            <form action="{{ route('students.destroy', $student->id) }}"
-                                  method="POST"
-                                  style="display:inline;"
-                                  onsubmit="return confirm('Delete this student?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
-                                    <i class="bi bi-trash3"></i>
+                            <div class="d-flex justify-content-center gap-1 flex-nowrap">
+                                <!-- View Icon Button -->
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-info"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#viewStudentModal{{ $student->id }}"
+                                        title="View">
+                                    <i class="bi bi-eye"></i>
                                 </button>
-                            </form>
+
+                                <!-- Edit Icon Button -->
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-primary"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#editStudentModal{{ $student->id }}"
+                                        title="Edit">
+                                    <i class="bi bi-pencil-square"></i>
+                                </button>
+
+                                <!-- Delete Icon Button -->
+                                <form action="{{ route('students.destroy', $student->id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Delete this student?');"
+                                    class="m-0 p-0">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                     @empty
@@ -128,6 +139,59 @@
     </form>
   </div>
 </div>
+
+<!-- View Student Modal -->
+@foreach($students as $student)
+<div class="modal fade" id="viewStudentModal{{ $student->id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-eye me-2"></i>View Student
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Student Number:</label>
+                    <div class="form-control bg-light">{{ $student->student_number }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">First Name:</label>
+                    <div class="form-control bg-light">{{ $student->first_name }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Middle Name:</label>
+                    <div class="form-control bg-light">{{ $student->middle_name }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Last Name:</label>
+                    <div class="form-control bg-light">{{ $student->last_name }}</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Course:</label>
+                    <div class="form-control bg-light">{{ $student->course }}</div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+@endforeach
 
 <!-- Edit Student Modals -->
 @foreach($students as $student)
