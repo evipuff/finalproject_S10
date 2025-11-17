@@ -68,3 +68,12 @@ jobs:
           slot-name: 'Production'
           package: .
           
+      - name: Install PHP dependencies
+        run: composer install --no-dev --optimize-autoloader
+      
+      - name: Install Node dependencies & build
+        run: |
+          npm install
+          npm run build
+
+          
